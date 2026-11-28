@@ -10,6 +10,10 @@
 {%- capture hero_img -%}{%- if s.hero_image != blank -%}{{ s.hero_image | image_url: width: 2000 }}{%- else -%}{{ 'farm-hero.png' | asset_url }}{%- endif -%}{%- endcapture -%}
 {%- assign skip_handles = 'chicken-breast-copy' | split: ',' -%}
 
+{%- comment -%} Once the deal is over, send visitors on to the next sale (setting "After the deal ends, send visitors to") {%- endcomment -%}
+{%- if s.after_url != blank -%}
+<script>(function(){var e=Date.parse({{ s.end | json }});if(e&&Date.now()>e)location.replace({{ s.after_url | json }});})();</script>
+{%- endif -%}
 <div class="bfl bfl-{{ sid }}" id="bfl-{{ sid }}" data-start="{{ s.start | escape }}" data-end="{{ s.end | escape }}" data-t1="{{ t1 }}" data-t2="{{ t2 }}">
 <style>
   .bfl-{{ sid }}{--navy:#13294b;--navy2:#0b1a33;--red:#b22234;--gold:#ffd36b;--cream:#f7f3ea;--ink:#1c2330;--muted:#5d6675;
@@ -385,6 +389,7 @@
     { "type": "header", "content": "Timing (UTC — midnight EST = 05:00)" },
     { "type": "text", "id": "start", "label": "Deal start", "default": "2026-11-27T05:00:00Z" },
     { "type": "text", "id": "end", "label": "Deal end", "default": "2026-11-29T04:59:59Z" },
+    { "type": "text", "id": "after_url", "label": "After the deal ends, send visitors to", "info": "Empty = keep showing the page with an 'ended' notice", "default": "/pages/cybermonday" },
     { "type": "header", "content": "Hero" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image", "info": "Empty = farm photo" },
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Freedom Farms · This weekend only" },
