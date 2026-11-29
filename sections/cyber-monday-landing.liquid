@@ -46,6 +46,11 @@
   .cml-{{ sid }} .cml__cd b{display:block;font:900 32px/1 Orbitron,Oswald,Impact,sans-serif;color:#fff;text-shadow:0 0 8px var(--cyan)}
   .cml-{{ sid }} .cml__cd span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .cml-{{ sid }} .cml__cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+  .cml-{{ sid }} .cml__btn--gift{font-size:clamp(15px,2vw,19px);padding:20px 36px;animation:cmlPulse 2.2s ease-in-out infinite}
+  @keyframes cmlPulse{0%,100%{box-shadow:0 0 18px rgba(255,43,214,.7),inset 0 0 0 2px rgba(255,255,255,.25)}50%{box-shadow:0 0 38px rgba(255,43,214,1),0 0 60px rgba(34,242,255,.45),inset 0 0 0 2px rgba(255,255,255,.5)}}
+  .cml-{{ sid }} .cml__box--gift{scroll-margin-top:90px}
+  .cml-{{ sid }} .cml__box--gift.is-flash{animation:cmlFlash 1.4s ease-out}
+  @keyframes cmlFlash{0%,60%{box-shadow:0 0 0 4px var(--pink),0 0 50px rgba(255,43,214,.9)}100%{box-shadow:0 0 22px rgba(255,43,214,.3),inset 0 0 22px rgba(255,43,214,.08)}}
   .cml-{{ sid }} .cml__line{height:6px;background:linear-gradient(180deg,#ff2b4a 0 33%,#fff 33% 66%,#2b6bff 66%);box-shadow:0 0 10px rgba(255,43,74,.8),0 0 18px rgba(43,107,255,.7)}
   .cml-{{ sid }} .cml__flag{display:block;width:clamp(120px,16vw,190px);height:auto;margin:0 auto 18px;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,255,255,.35));animation:cmlWave 3.2s ease-in-out infinite;transform-origin:left center}
   .cml-{{ sid }} .cml__flag .r{stroke:#ff2b4a;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 3px #ff2b4a) drop-shadow(0 0 8px #ff2b4a)}
@@ -146,7 +151,7 @@
   .cml-{{ sid }} .cml__close p{font-size:18px;margin:14px 0 26px;color:var(--ink)!important}
   .cml-{{ sid }} .cml__ended{display:none;background:var(--pink);color:#fff;text-align:center;padding:14px 16px;font-weight:700}
 
-  @media (prefers-reduced-motion:reduce){.cml-{{ sid }} .cml__title,.cml-{{ sid }} .cml__flag{animation:none}}
+  @media (prefers-reduced-motion:reduce){.cml-{{ sid }} .cml__title,.cml-{{ sid }} .cml__flag,.cml-{{ sid }} .cml__btn--gift{animation:none}}
   @media (max-width:980px){.cml-{{ sid }} .cml__grid{grid-template-columns:repeat(3,1fr)}.cml-{{ sid }} .cml__offer{grid-template-columns:1fr}}
   @media (max-width:749px){
     .cml-{{ sid }} .cml__hero{padding:46px 0 42px}
@@ -183,8 +188,7 @@
         <div><b data-d>00</b><span>Days</span></div><div><b data-h>00</b><span>Hours</span></div><div><b data-m>00</b><span>Mins</span></div><div><b data-s>00</b><span>Secs</span></div>
       </div>
       <div class="cml__cta">
-        <a class="cml__btn" href="#cml-bundles-{{ sid }}">Shop the deal</a>
-        <a class="cml__btn cml__btn--ghost" href="#cml-deal-{{ sid }}">Pick your gift</a>
+        <a class="cml__btn cml__btn--gift" href="#cml-gift-{{ sid }}" data-go-gift>🎁 Choose your FREE gift</a>
       </div>
     </div>
   </section>
@@ -201,7 +205,7 @@
           <span class="cml__h cml__amt">${{ s.min_amount }}+</span>
           <div class="cml__perk"><span>Free shipping</span><i>+</i><span>Free gift of your choice</span></div>
         </div>
-        <div class="cml__box cml__box--gift">
+        <div class="cml__box cml__box--gift" id="cml-gift-{{ sid }}">
           <span class="cml__h cml__gt" role="heading" aria-level="3">Choose your free gift</span>
           <p class="cml__gs">Pick one now — it's added to your cart at $0 when you hit ${{ s.min_amount }}.</p>
           <div class="cml__gifts">
@@ -367,6 +371,15 @@
     setTimeout(tick, 1000);
   }
   tick();
+
+  // Hero button: scroll to the gift cards and flash them
+  root.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-go-gift]')) return;
+    e.preventDefault();
+    var box = document.getElementById('cml-gift-{{ sid }}');
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    box.classList.remove('is-flash'); void box.offsetWidth; setTimeout(function () { box.classList.add('is-flash'); }, 450);
+  });
 
   // Gift choice (stored by the gift script; added to the cart once it reaches the minimum)
   var PICK_KEY = 'ffCmPick';
