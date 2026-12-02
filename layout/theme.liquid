@@ -102,9 +102,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- if current_page != 1 -%}
       &ndash; {{ 'general.meta.page' | t: page: current_page }}
     {%- endif -%}
-    {%- unless page_title contains shop.name -%}
+    {% comment %} {%- unless page_title contains shop.name -%}
       &ndash; {{ shop.name }}
-    {%- endunless -%}
+    {%- endunless -%} {% endcomment %}
   {%- endcapture -%}
   <title>{{ seo_title }}</title>
 
