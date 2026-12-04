@@ -104,8 +104,8 @@
 		<!-- MAIN CONTENT AREA -->
 		{%- paginate blog.articles by number_articles_per_grid_page -%}
 		<div class="container">
-			<h1 style="text-align:center;">Blog</h1>
 			<div class="row">
+				<h1 style="text-align:center;">Blog</h1>
 				<div class="row site-content {{class_gl}}" role="main">
 					{%- if settings.blog_design == '4' or settings.blog_design == '5' -%}<div class="masonry-container">{%- endif -%}
 						{%- for article in blog.articles -%}
