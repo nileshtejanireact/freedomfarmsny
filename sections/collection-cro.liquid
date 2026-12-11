@@ -172,7 +172,7 @@
       {%- endfor -%}
       {%- if hero_title == blank -%}{%- assign hero_title = section.settings.heading | default: collection.title -%}{%- endif -%}
       {%- if intro_text == blank -%}{%- assign intro_text = section.settings.intro -%}{%- endif -%}
-      <span class="cc__h cc__title" role="heading" aria-level="1">{{ hero_title | escape }}</span>
+      <h1 class="cc__h cc__title" role="heading" aria-level="1">{{ hero_title | escape }}</h1>
       {%- if intro_text != blank -%}<p class="cc__intro">{{ intro_text | escape }}</p>{%- endif -%}
     </div>
     <div class="cc__stripe"></div>
