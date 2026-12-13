@@ -538,7 +538,7 @@
     "share_pinterest": true,
     "share_tumblr": true,
     "share_email": false,
-    "social_twitter_link": "https://twitter.com/shopify",
+    "social_twitter_link": "https://x.com/FreedomFarmsHQ",
     "social_facebook_link": "https://www.facebook.com/wearefreedomfarmsny",
     "social_pinterest_link": "#",
     "social_instagram_link": "https://www.instagram.com/freedomfarmsny/",
@@ -2081,6 +2081,8 @@
             "type": "image",
             "settings": {
               "block_image": "shopify://shop_images/IMG_2764.jpg",
+              "asset_file": "",
+              "asset_alt": "",
               "image_alignment_one": "center",
               "image_style_one": "default"
             }
@@ -2696,8 +2698,8 @@
             "type": "intro",
             "settings": {
               "collection_handle": "beef",
-              "text": "Family owned. Shipped nationwide.",
-              "heading": "American Beef"
+              "heading": "American Beef",
+              "text": "Family owned. Shipped nationwide."
             }
           },
           "pork_shares": {
@@ -2917,6 +2919,16 @@
         "settings": {
           "slide_time": 4,
           "speed": 1.2,
+          "promo_1": "BLACK FRIDAY: Spend $299+ and get 10 lbs of chicken breast FREE. Code: BLACKFRIDAY",
+          "promo_link_1": "/pages/black-friday-sale",
+          "promo_link_text_1": "Shop the sale",
+          "promo_start_1": "2026-11-27T05:00:00Z",
+          "promo_end_1": "2026-11-29T04:59:59Z",
+          "promo_2": "",
+          "promo_link_2": "",
+          "promo_link_text_2": "",
+          "promo_start_2": "",
+          "promo_end_2": "",
           "message_1": "",
           "link_1": "",
           "link_text_1": "",
@@ -2928,12 +2940,7 @@
           "link_text_3": "",
           "message_4": "",
           "link_4": "",
-          "link_text_4": "",
-          "promo_1": "BLACK FRIDAY: Spend $299+ and get 10 lbs of chicken breast FREE. Code: BLACKFRIDAY",
-          "promo_link_1": "/pages/black-friday-sale",
-          "promo_link_text_1": "Shop the sale",
-          "promo_start_1": "2026-11-27T05:00:00Z",
-          "promo_end_1": "2026-11-29T04:59:59Z"
+          "link_text_4": ""
         }
       },
       "sticky-header": {
@@ -2950,11 +2957,42 @@
       },
       "holiday_promo_home": {
         "type": "holiday-promo",
-        "settings": {}
+        "settings": {
+          "collection": "",
+          "product_count": 4,
+          "eyebrow": "Holiday Gift Guide",
+          "heading": "Holiday Meats & Gifts",
+          "subheading": "Premium farm-raised cuts for everyone on your list, shipped nationwide.",
+          "button_text": "Shop Holiday Gifts",
+          "note": "Shipped nationwide · USDA-inspected processing",
+          "countdown_end": "",
+          "countdown_label": "Holiday orders close in",
+          "navy": "#0b1a33",
+          "red": "#c8232c",
+          "cream": "#f7f1e3"
+        }
       },
       "brand_statement_home": {
         "type": "brand-statement",
-        "settings": {}
+        "settings": {
+          "line_1": "100% Farm Fresh Meats.",
+          "line_2": "Made In America.",
+          "body": "At Freedom Farms you are buying farm raised meats from real farmers. Raised right here in the good old USA. American farmers, feeding great Americans. Family owned and operated in Upstate New York. Shipping meats nationwide.",
+          "tagline": "Make Meat Great Again.",
+          "button_text": "Shop Now",
+          "button_link": "",
+          "proof_1": "Born, raised & processed in the USA",
+          "proof_1_sub": "",
+          "proof_2": "Shipped nationwide",
+          "proof_2_sub": "",
+          "proof_3": "USDA-inspected processing",
+          "proof_3_sub": "",
+          "proof_4": "Family owned and operated",
+          "proof_4_sub": "",
+          "navy": "#0b1a33",
+          "red": "#c8232c",
+          "cream": "#fdf5ea"
+        }
       },
       "press_strip_home": {
         "type": "press-strip",
@@ -2964,6 +3002,7 @@
             "settings": {
               "asset_file": "press-newsmax.png",
               "alt": "Newsmax",
+              "link": "",
               "size": 100
             }
           },
@@ -2972,6 +3011,7 @@
             "settings": {
               "asset_file": "press-foxnews.png",
               "alt": "Fox News Channel",
+              "link": "",
               "size": 170
             }
           },
@@ -2980,6 +3020,7 @@
             "settings": {
               "asset_file": "press-nypost.png",
               "alt": "New York Post",
+              "link": "",
               "size": 100
             }
           },
@@ -2988,6 +3029,7 @@
             "settings": {
               "asset_file": "press-wabc.png",
               "alt": "77 WABC Talk Radio",
+              "link": "",
               "size": 125
             }
           }
@@ -2999,7 +3041,13 @@
           "logo_wabc"
         ],
         "settings": {
-          "logo_height": 44
+          "eyebrow": "As seen on",
+          "heading": "We Are Freedom Farms",
+          "note": "",
+          "logo_height": 44,
+          "navy": "#0b1a33",
+          "red": "#c8232c",
+          "bg": "#fdf5ea"
         }
       },
       "how_it_works_home": {
@@ -3035,7 +3083,15 @@
           "step_2",
           "step_3"
         ],
-        "settings": {}
+        "settings": {
+          "eyebrow": "How it works",
+          "heading": "Stock your freezer with a click",
+          "button_text": "Start Your Order",
+          "button_link": "",
+          "navy": "#0b1a33",
+          "red": "#c8232c",
+          "bg": "#fdf5ea"
+        }
       }
     },
     "content_for_index": [
