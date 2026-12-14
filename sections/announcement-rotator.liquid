@@ -36,6 +36,13 @@
     .ar-{{ sid }} .ar__slide a { text-decoration: none; color: inherit; }
     .ar-{{ sid }} .ar__slide--promo a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
     .ar-{{ sid }} .ar__slide--promo a:hover { opacity: .85; }
+    .ar-{{ sid }} .ar__txt { text-wrap: balance; }
+    @media (max-width: 600px) {
+      /* the theme fixes the red bar at 42px; let it fit two-line messages */
+      .topbar-wrapp { height: auto !important; min-height: 42px; }
+      .ar-{{ sid }} .ar__slide { padding: 8px 12px; }
+      .ar-{{ sid }} .ar__slide .ar__txt { font-size: 14px !important; line-height: 1.35 !important; letter-spacing: .4px; }
+    }
     @media (prefers-reduced-motion: reduce) { .ar-{{ sid }} .ar__track { transition: none !important; } }
   </style>
   <div class="ar__track">{{ slides }}</div>
