@@ -72,7 +72,7 @@
   <section class="fs__full fs__hero" style="{% if section.settings.hero_image != blank %}background-image:url('{{ section.settings.hero_image | image_url: width: 2200 }}'){% elsif section.settings.hero_asset != blank %}background-image:url('{{ section.settings.hero_asset | asset_url }}'){% endif %}">
     <div class="fs__in">
       <div class="fs__eyebrow" style="color:#ff8a8a">{{ section.settings.eyebrow | escape }}</div>
-      <span class="fs__q" role="heading" aria-level="1">&ldquo;{{ section.settings.quote | escape }}&rdquo;</span>
+      <h1 class="fs__q" role="heading" aria-level="1">&ldquo;{{ section.settings.quote | escape }}&rdquo;</h1>
       <p class="fs__author">{{ section.settings.author | escape }}<small>{{ section.settings.author_sub | escape }}</small></p>
       <div class="fs__btns">
         {%- if section.settings.btn_text != blank -%}<a class="fs__btn" href="{{ section.settings.btn_link | default: '/collections' }}">{{ section.settings.btn_text | escape }}</a>{%- endif -%}
