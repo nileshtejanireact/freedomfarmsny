@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Not Halal - Freedom Farms">
+  <defs><path id="top" d="M37 120a83 83 0 0 1 166 0"/><path id="bot" d="M24 120a96 96 0 0 0 192 0"/></defs>
+  <circle cx="120" cy="120" r="116" fill="#0b1a33"/>
+  <circle cx="120" cy="120" r="108" fill="none" stroke="#fff" stroke-width="3"/>
+  <circle cx="120" cy="120" r="72" fill="#c8232c" stroke="#fff" stroke-width="4"/>
+  <text font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#fff" text-anchor="middle"><textPath href="#top" startOffset="50%">FREEDOM FARMS</textPath></text>
+  <text font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="16" letter-spacing="2.5" fill="#fff" text-anchor="middle"><textPath href="#bot" startOffset="50%">&#9733; AND NEVER WILL BE &#9733;</textPath></text>
+  <text x="120" y="112" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="30" letter-spacing="3" fill="#fff" text-anchor="middle">NOT</text>
+  <text x="120" y="150" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="40" letter-spacing="2" fill="#fff" text-anchor="middle">HALAL</text>
+</svg>

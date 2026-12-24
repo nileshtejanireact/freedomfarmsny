@@ -41,6 +41,9 @@
     .bs-{{ sid }} .bs__ic svg * { fill: none !important; stroke: var(--bs-red) !important; }
     .bs-{{ sid }} .bs__lbl { display: block; font-family: Oswald, Impact, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.25; color: var(--bs-navy) !important; }
     .bs-{{ sid }} .bs__sub { display: block; margin-top: 6px; font-size: 15px; line-height: 1.4; color: #5a5a52 !important; font-family: Karla, Arial, sans-serif !important; }
+    .bs-{{ sid }} .bs__badge { position: absolute; top: -34px; right: -10px; width: 150px; height: 150px; transform: rotate(8deg); filter: drop-shadow(0 8px 16px rgba(11,26,51,.3)); z-index: 2; }
+    @media (max-width: 1250px) { .bs-{{ sid }} .bs__badge { right: 0; } }
+    @media (max-width: 600px) { .bs-{{ sid }} .bs__badge { width: 84px; height: 84px; top: -46px; right: -8px; } }
     @media (max-width: 1000px) {
       .bs-{{ sid }} { padding: 52px 20px 58px; }
       .bs-{{ sid }} .bs__h { font-size: 48px; }
@@ -63,6 +66,7 @@
   </style>
 
   <div class="bs__in">
+    <img class="bs__badge" src="{{ 'badge-not-halal.svg' | asset_url }}" alt="Freedom Farms is not halal and never will be" width="150" height="150">
     <div class="bs__stars" aria-hidden="true">&#9733; &#9733; &#9733;</div>
     <span class="bs__h" role="heading" aria-level="2">
       <span>{{ section.settings.line_1 | escape }}</span>

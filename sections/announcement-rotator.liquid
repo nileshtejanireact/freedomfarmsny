@@ -8,7 +8,7 @@
       {%- assign pltk = 'promo_link_text_' | append: i -%}
       {%- assign psk = 'promo_start_' | append: i -%}
       {%- assign pek = 'promo_end_' | append: i -%}
-      <div class="ar__slide ar__slide--sched ar__slide--promo" data-start="{{ section.settings[psk] | escape }}" data-end="{{ section.settings[pek] | escape }}"><span class="ar__txt">{{ pmsg | escape }}{%- if section.settings[plk] != blank and section.settings[pltk] != blank %} <a href="{{ section.settings[plk] }}">{{ section.settings[pltk] | escape }}</a>{%- endif -%}</span></div>
+      <div class="ar__slide ar__slide--sched ar__slide--promo" data-start="{{ section.settings[psk] | escape }}" data-end="{{ section.settings[pek] | escape }}"><span class="ar__txt">{{ pmsg | escape | replace: 'NOT HALAL', '<span class="ar__nh">NOT HALAL</span>' }}{%- if section.settings[plk] != blank and section.settings[pltk] != blank %} <a href="{{ section.settings[plk] }}">{{ section.settings[pltk] | escape }}</a>{%- endif -%}</span></div>
     {%- endif -%}
   {%- endfor -%}
   {%- for i in (1..4) -%}
@@ -37,6 +37,8 @@
     .ar-{{ sid }} .ar__slide--promo a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
     .ar-{{ sid }} .ar__slide--promo a:hover { opacity: .85; }
     .ar-{{ sid }} .ar__txt { text-wrap: balance; }
+    .ar-{{ sid }} .ar__slide--promo .ar__txt { font-weight: 800; letter-spacing: .5px; }
+    .ar-{{ sid }} .ar__nh { display: inline-block; background: #fff; color: #c8232c; font-weight: 900; font-size: 1.3em; letter-spacing: 1.5px; line-height: 1.1; padding: 3px 12px; margin: 0 4px; border-radius: 4px; text-shadow: none; }
     @media (max-width: 600px) {
       /* the theme fixes the red bar at 42px; let it fit two-line messages */
       .topbar-wrapp { height: auto !important; min-height: 42px; }
