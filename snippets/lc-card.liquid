@@ -1,0 +1,10 @@
+{%- liquid
+  assign img = collection.image
+  if img == blank
+    assign img = collection.products.first.featured_image
+  endif
+-%}
+<a class="lc__card" href="{{ collection.url }}" aria-label="{{ collection.title | escape }}">
+  {%- if img != blank -%}<span class="lc__pic"><img class="lc__img" src="{{ img | image_url: width: 800 }}" alt="{{ img.alt | default: collection.title | escape }}" loading="eager" width="800" height="1000">{%- endif -%}</span>
+    <span class="lc__info"><span class="lc__t">{{ collection.title | escape }}</span><span class="lc__row"><span class="lc__go">Shop now <span aria-hidden="true">&rarr;</span></span><span class="lc__count">{{ collection.all_products_count }} {% if collection.all_products_count == 1 %}item{% else %}items{% endif %}</span></span></span>
+</a>
